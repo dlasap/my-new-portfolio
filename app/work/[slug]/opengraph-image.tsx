@@ -25,17 +25,18 @@ export default async function OpengraphImage({ params }: Props) {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "linear-gradient(135deg, #07070b 0%, #12122b 100%)",
-          color: "#f2f2f5",
+          background: "#ffffff",
+          borderBottom: "28px solid #0b6b45",
+          color: "#101613",
         }}
       >
-        <div style={{ display: "flex", fontSize: 26, color: "#818cf8", letterSpacing: 4 }}>
-          {(project?.org ?? "").toUpperCase()}
+        <div style={{ display: "flex", fontSize: 26, color: "#0b6b45" }}>
+          {project?.org ?? ""}
         </div>
         <div style={{ display: "flex", fontSize: 64, fontWeight: 700, marginTop: 24 }}>
           {project?.title ?? "Case study"}
         </div>
-        <div style={{ display: "flex", fontSize: 26, color: "#9a9aa8", marginTop: 24 }}>
+        <div style={{ display: "flex", fontSize: 26, color: "#4a5650", marginTop: 24 }}>
           {project?.role} · {project?.period}
         </div>
       </div>

@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { profile } from "@/content/profile";
 import { MobileMenu } from "./MobileMenu";
 
@@ -13,52 +10,31 @@ export const NAV_LINKS = [
 ] as const;
 
 export function NavBar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    let frame = 0;
-    // Batch scroll updates into animation frames so we don't re-render
-    // the fixed (backdrop-blurred) header on every scroll event.
-    const onScroll = () => {
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        setScrolled(window.scrollY > 24);
-      });
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
-        scrolled ? "border-b border-line bg-ink/80 backdrop-blur-md" : "border-b border-transparent"
-      }`}
-    >
-      <nav
-        aria-label="Main"
-        className="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 sm:px-8"
-      >
-        <Link href="/" className="text-sm font-semibold tracking-tight">
+    <header className="sticky top-0 z-50 border-b border-line bg-page">
+      <nav aria-label="Main" className="shell flex h-16 items-center justify-between">
+        <Link href="/" className="py-2 text-lg font-bold tracking-[-0.02em]">
           {profile.shortName}
         </Link>
 
-        <ul className="hidden items-center gap-8 md:flex">
+        <ul className="hidden items-center gap-1 md:flex">
           {NAV_LINKS.map((link) => (
             <li key={link.href}>
-              <Link href={link.href} className="text-sm text-muted transition-colors hover:text-paper">
+              <Link
+                href={link.href}
+                className={
+                  link.href === "/contact"
+                    ? "ml-3 inline-flex min-h-10 items-center rounded-lg bg-court px-4 font-semibold text-white transition-colors hover:bg-court-deep"
+                    : "inline-flex min-h-10 items-center rounded-lg px-3 font-medium text-soft transition-colors hover:text-ink"
+                }
+              >
                 {link.label}
               </Link>
             </li>
           ))}
         </ul>
 
-        <MobileMenu />
+        <MobileMenu links={NAV_LINKS} />
       </nav>
     </header>
   );

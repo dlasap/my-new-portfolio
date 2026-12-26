@@ -1,44 +1,42 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Project } from "@/content/types";
-import { Reveal } from "@/components/motion/Reveal";
-import { Badge } from "@/components/ui/Badge";
+import { Screenshot } from "@/components/ui/Screenshot";
 
-export function ProjectCard({ project, delay = 0 }: { project: Project; delay?: number }) {
+/** Cover on top, text below. The title link stretches over the whole card. */
+export function ProjectCard({ project, wide = false }: { project: Project; wide?: boolean }) {
   const cover = project.screenshots[0];
+
   return (
-    <Reveal delay={delay}>
-      <Link
-        href={`/work/${project.slug}`}
-        className="group flex h-full flex-col overflow-hidden rounded-xl border border-line bg-ink-2 transition-colors hover:border-white/25"
-      >
-        {cover && (
-          <div className="relative aspect-video overflow-hidden">
-            <Image
-              src={cover.src}
-              alt={cover.alt}
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
-            />
-          </div>
-        )}
-        <div className="flex flex-1 flex-col p-6">
-          <p className="text-xs uppercase tracking-[0.14em] text-muted">
-            {project.org} · {project.period}
+    <article className="rise group relative">
+      {cover && (
+        <Screenshot
+          shot={cover}
+          crop={!wide}
+          sizes={wide ? "(min-width: 1216px) 1152px, 100vw" : "(min-width: 768px) 50vw, 100vw"}
+          className="transition-colors duration-150 group-hover:border-court"
+        />
+      )}
+      <div className={wide ? "mt-6 grid gap-x-12 gap-y-3 md:grid-cols-2" : "mt-5"}>
+        <div>
+          <h3
+            className={`font-bold leading-tight tracking-[-0.02em] ${wide ? "text-2xl md:text-3xl" : "text-xl md:text-2xl"}`}
+          >
+            <Link
+              href={`/work/${project.slug}`}
+              className="decoration-2 underline-offset-4 after:absolute after:inset-0 after:content-[''] group-hover:text-court group-hover:underline"
+            >
+              {project.title}
+            </Link>
+          </h3>
+          <p className="mt-2 text-soft">
+            {project.org}, {project.period}
           </p>
-          <h3 className="mt-2 text-xl font-semibold">{project.title}</h3>
-          <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.summary}</p>
-          <ul className="mt-5 flex flex-wrap gap-2">
-            {project.stack.slice(0, 4).map((tech) => (
-              <li key={tech}>
-                <Badge>{tech}</Badge>
-              </li>
-            ))}
-            {project.stack.length > 4 && <li className="text-xs text-muted">+{project.stack.length - 4} more</li>}
-          </ul>
         </div>
-      </Link>
-    </Reveal>
+        <div className={wide ? "" : "mt-3"}>
+          <p className="max-w-prose leading-relaxed">{project.summary}</p>
+          <p className="mt-3 text-sm leading-relaxed text-soft">{project.stack.join(", ")}</p>
+        </div>
+      </div>
+    </article>
   );
 }

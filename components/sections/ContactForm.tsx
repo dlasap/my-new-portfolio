@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { submitContact, type ContactState } from "@/app/actions/contact";
+import { Button } from "@/components/ui/Button";
 
 const initialState: ContactState = { status: "idle" };
 
@@ -18,7 +19,7 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="name" className="mb-1.5 block text-sm text-muted">
+          <label htmlFor="name" className="mb-2 block font-semibold">
             Name
           </label>
           <input
@@ -29,16 +30,16 @@ export function ContactForm() {
             autoComplete="name"
             aria-invalid={Boolean(state.fieldErrors?.name)}
             aria-describedby={state.fieldErrors?.name ? "name-error" : undefined}
-            className="w-full rounded-lg border border-line bg-ink-2 px-4 py-3 text-sm outline-none focus:border-cyan"
+            className="field"
           />
           {state.fieldErrors?.name && (
-            <p id="name-error" role="alert" className="mt-1.5 text-xs text-fuchsia">
+            <p id="name-error" role="alert" className="mt-2 text-sm font-medium text-error">
               {state.fieldErrors.name[0]}
             </p>
           )}
         </div>
         <div>
-          <label htmlFor="email" className="mb-1.5 block text-sm text-muted">
+          <label htmlFor="email" className="mb-2 block font-semibold">
             Email
           </label>
           <input
@@ -49,10 +50,10 @@ export function ContactForm() {
             autoComplete="email"
             aria-invalid={Boolean(state.fieldErrors?.email)}
             aria-describedby={state.fieldErrors?.email ? "email-error" : undefined}
-            className="w-full rounded-lg border border-line bg-ink-2 px-4 py-3 text-sm outline-none focus:border-cyan"
+            className="field"
           />
           {state.fieldErrors?.email && (
-            <p id="email-error" role="alert" className="mt-1.5 text-xs text-fuchsia">
+            <p id="email-error" role="alert" className="mt-2 text-sm font-medium text-error">
               {state.fieldErrors.email[0]}
             </p>
           )}
@@ -60,7 +61,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label htmlFor="message" className="mb-1.5 block text-sm text-muted">
+        <label htmlFor="message" className="mb-2 block font-semibold">
           Message
         </label>
         <textarea
@@ -70,30 +71,26 @@ export function ContactForm() {
           required
           aria-invalid={Boolean(state.fieldErrors?.message)}
           aria-describedby={state.fieldErrors?.message ? "message-error" : undefined}
-          className="w-full rounded-lg border border-line bg-ink-2 px-4 py-3 text-sm outline-none focus:border-cyan"
+          className="field"
         />
         {state.fieldErrors?.message && (
-          <p id="message-error" role="alert" className="mt-1.5 text-xs text-fuchsia">
+          <p id="message-error" role="alert" className="mt-2 text-sm font-medium text-error">
             {state.fieldErrors.message[0]}
           </p>
         )}
       </div>
 
-      <div className="flex items-center gap-4">
-        <button
-          type="submit"
-          disabled={pending}
-          className="inline-flex min-h-11 items-center justify-center rounded-lg bg-paper px-6 py-3 text-sm font-semibold text-ink transition-transform duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 hover:bg-white disabled:pointer-events-none disabled:opacity-60"
-        >
+      <div className="flex flex-wrap items-center gap-4">
+        <Button type="submit" disabled={pending}>
           {pending ? "Sending…" : "Send message"}
-        </button>
+        </Button>
         {state.status === "success" && (
-          <p role="status" className="text-sm text-mint">
+          <p role="status" className="font-semibold text-court">
             {state.message}
           </p>
         )}
         {state.status === "error" && state.message && (
-          <p role="alert" className="text-sm text-fuchsia">
+          <p role="alert" className="font-medium text-error">
             {state.message}
           </p>
         )}

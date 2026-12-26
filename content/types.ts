@@ -1,5 +1,8 @@
 export type Screenshot = {
   src: string;
+  /** Pixel size of the file in /public, so pages reserve the right space. */
+  width: number;
+  height: number;
   alt: string;
   caption?: string;
 };

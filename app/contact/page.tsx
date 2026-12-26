@@ -11,17 +11,21 @@ export const metadata: Metadata = buildMetadata({
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto max-w-3xl px-5 pb-24 pt-32 sm:px-8">
-      <h1 className="text-[length:var(--text-h2)] font-semibold tracking-tight">Let&apos;s talk</h1>
-      <p className="mt-4 text-muted">
-        Hiring, contracting, or just want to compare notes on building in public? The form below
-        lands straight in my inbox — or email{" "}
-        <a href={`mailto:${profile.email}`} className="underline decoration-iris/60 underline-offset-4 hover:text-paper">
-          {profile.email}
-        </a>
-        .
-      </p>
-      <div className="mt-12">
+    <div className="shell grid gap-x-16 gap-y-12 pb-24 pt-14 md:pb-32 md:pt-20 lg:grid-cols-12">
+      <div className="lg:col-span-5">
+        <h1 className="enter text-[length:var(--text-title)] font-extrabold leading-[1.05] tracking-[-0.03em]">
+          Let&apos;s talk
+        </h1>
+        <p className="mt-6 max-w-xl text-lg leading-relaxed text-soft">
+          Hiring, contracting, or just want to compare notes on building in public? The form lands
+          straight in my inbox, or email{" "}
+          <a href={`mailto:${profile.email}`} className="text-link">
+            {profile.email}
+          </a>
+          .
+        </p>
+      </div>
+      <div className="lg:col-span-7">
         <ContactForm />
       </div>
     </div>

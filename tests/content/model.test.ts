@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { featuredProjects, getProject, projects } from "@/content/projects";
@@ -40,6 +40,15 @@ describe("projects", () => {
       for (const shot of p.screenshots) {
         const path = join(process.cwd(), "public", shot.src);
         expect(existsSync(path), `missing ${shot.src} for ${p.slug}`).toBe(true);
+      }
+    }
+  });
+
+  it("declares each screenshot's real pixel size", () => {
+    for (const p of projects) {
+      for (const shot of p.screenshots) {
+        const png = readFileSync(join(process.cwd(), "public", shot.src));
+        expect([shot.width, shot.height], shot.src).toEqual([png.readUInt32BE(16), png.readUInt32BE(20)]);
       }
     }
   });

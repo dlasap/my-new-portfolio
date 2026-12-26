@@ -1,32 +1,32 @@
 import { roles } from "@/content/experience";
-import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/ui/Section";
 
 export function ExperienceSection() {
   return (
-    <Section id="experience" label="Experience" title="Where I've been building.">
-      <ol className="space-y-12">
-        {roles.map((role, i) => (
-          <li key={`${role.org}-${role.period}`}>
-            <Reveal delay={Math.min(i * 80, 240)}>
-              <div className="flex flex-wrap items-baseline justify-between gap-2">
-                <h3 className="text-lg font-semibold">
-                  {role.title} · {role.org}
-                </h3>
-                <p className="text-sm text-muted">
-                  {role.period} — {role.location}
-                </p>
-              </div>
-              <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{role.summary}</p>
-              <ul className="mt-4 max-w-3xl space-y-2">
+    <Section id="experience" title="Where I've been building.">
+      <ol>
+        {roles.map((role) => (
+          <li
+            key={`${role.org}-${role.period}`}
+            className="rise grid gap-x-12 gap-y-4 border-t border-line py-10 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-12"
+          >
+            <div className="md:col-span-4">
+              <p className="font-semibold">{role.period}</p>
+              <p className="mt-1 text-soft">{role.location}</p>
+            </div>
+            <div className="md:col-span-8">
+              <h3 className="text-xl font-bold leading-tight tracking-[-0.02em]">
+                {role.title}, {role.org}
+              </h3>
+              <p className="mt-3 max-w-[70ch] leading-relaxed">{role.summary}</p>
+              <ul className="mt-4 max-w-[70ch] list-disc space-y-2 pl-5 text-soft marker:text-court">
                 {role.highlights.slice(0, 4).map((h) => (
-                  <li key={h} className="flex gap-3 text-sm leading-relaxed">
-                    <span aria-hidden="true" className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-iris" />
+                  <li key={h} className="pl-1 leading-relaxed">
                     {h}
                   </li>
                 ))}
               </ul>
-            </Reveal>
+            </div>
           </li>
         ))}
       </ol>

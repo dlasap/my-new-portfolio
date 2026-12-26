@@ -1,26 +1,20 @@
 import { stackGroups } from "@/content/stack";
-import { Reveal } from "@/components/motion/Reveal";
 import { Section } from "@/components/ui/Section";
 
 export function StackSection() {
   return (
-    <Section label="Toolbox" title="The stack behind the work.">
-      <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-        {stackGroups.map((group, i) => (
-          <Reveal key={group.label} delay={Math.min(i * 60, 300)}>
-            <h3 className="font-mono text-xs uppercase tracking-[0.16em] text-iris">{group.label}</h3>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {group.items.map((item) => (
-                <li key={item}>
-                  <span className="rounded-md border border-line bg-white/[0.03] px-2.5 py-1 text-xs text-paper/90">
-                    {item}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+    <Section title="The stack behind the work.">
+      <dl>
+        {stackGroups.map((group) => (
+          <div
+            key={group.label}
+            className="rise grid gap-x-12 gap-y-2 border-t border-line py-6 first:border-t-0 first:pt-0 last:pb-0 md:grid-cols-12"
+          >
+            <dt className="font-bold md:col-span-4">{group.label}</dt>
+            <dd className="leading-relaxed text-soft md:col-span-8">{group.items.join(", ")}</dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

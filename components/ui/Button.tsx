@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 
 type Props = {
   href?: string;
-  variant?: "primary" | "ghost";
+  variant?: keyof typeof variants;
   children: ReactNode;
   type?: "button" | "submit";
   disabled?: boolean;
@@ -11,13 +11,14 @@ type Props = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg px-5 py-3 text-sm font-semibold " +
-  "transition-transform duration-200 ease-[var(--ease-out-soft)] hover:-translate-y-0.5 " +
-  "disabled:pointer-events-none disabled:opacity-60 min-h-11";
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 py-3 font-semibold " +
+  "transition-colors duration-150 disabled:pointer-events-none disabled:opacity-60";
 
 const variants = {
-  primary: "bg-paper text-ink hover:bg-white",
-  ghost: "border border-line text-paper hover:border-white/30",
+  primary: "bg-court text-white hover:bg-court-deep",
+  outline: "border border-control text-ink hover:border-ink hover:bg-tint",
+  /* for use on the green contact band */
+  inverse: "bg-white text-court-deep hover:bg-court-pale focus-visible:outline-white",
 } as const;
 
 export function Button({ href, variant = "primary", children, type = "button", disabled, download }: Props) {

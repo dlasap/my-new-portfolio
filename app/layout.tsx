@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import { jsonLd, personSchema, siteKeywords, siteName, siteUrl, websiteSchema } from "@/lib/seo";
 import { profile } from "@/content/profile";
 import { Footer } from "@/components/shell/Footer";
@@ -8,8 +8,7 @@ import { NavBar } from "@/components/shell/NavBar";
 import { SkipLink } from "@/components/shell/SkipLink";
 import "./globals.css";
 
-const sans = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
-const mono = JetBrains_Mono({ subsets: ["latin"], display: "swap", variable: "--font-jetbrains" });
+const sans = Schibsted_Grotesk({ subsets: ["latin"], display: "swap", variable: "--font-schibsted" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -29,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={sans.variable}>
       <body className="font-sans">
         <script
           type="application/ld+json"

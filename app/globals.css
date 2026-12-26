@@ -2,44 +2,67 @@
 
 @theme {
   /* surfaces */
-  --color-ink: #07070b;
-  --color-ink-2: #0c0c12;
-  --color-paper: #f2f2f5;
-  --color-muted: #9a9aa8;
-  --color-line: rgba(255, 255, 255, 0.11);
+  --color-page: #ffffff;
+  --color-tint: #f2f6f3;
+  --color-line: #dbe3dd;
+  --color-control: #7d8a82;
 
-  /* aurora accents */
-  --color-iris: #818cf8;
-  --color-cyan: #22d3ee;
-  --color-fuchsia: #f0abfc;
-  --color-mint: #34d399;
+  /* text */
+  --color-ink: #101613;
+  --color-soft: #4a5650;
+
+  /* accent */
+  --color-court: #0b6b45;
+  --color-court-deep: #07492f;
+  --color-court-pale: #cfe8db;
+
+  /* feedback */
+  --color-error: #b3261e;
 
   /* type scale */
-  --text-display: clamp(2.5rem, 7vw, 5rem);
-  --text-h2: clamp(1.75rem, 3.5vw, 2.75rem);
+  --text-display: clamp(2.625rem, 5.4vw, 4.5rem);
+  --text-title: clamp(2.125rem, 4.2vw, 3.375rem);
+  --text-h2: clamp(1.75rem, 3vw, 2.5rem);
 
   /* motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
-  /* fonts (wired to next/font variables in app/layout.tsx) */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
-  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* font (wired to next/font in app/layout.tsx) */
+  --font-sans: var(--font-schibsted), ui-sans-serif, system-ui, sans-serif;
 }
 
 @layer base {
   html {
+    color-scheme: light;
     scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
   }
 
   body {
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    background-color: var(--color-page);
+    color: var(--color-ink);
+    caret-color: var(--color-court);
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Visible, high-contrast focus for keyboard users — spec §6 */
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-court);
+    color: #ffffff;
+  }
+
   :focus-visible {
-    outline: 2px solid var(--color-cyan);
+    outline: 2px solid var(--color-court);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -58,38 +81,98 @@
   }
 }
 
-@utility text-gradient {
-  background-image: linear-gradient(100deg, var(--color-iris), var(--color-cyan) 55%, var(--color-fuchsia));
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-@keyframes aurora-float {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  50% {
-    transform: translate(28px, -22px) scale(1.12);
+@utility shell {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 76rem;
+  padding-inline: 1.25rem;
+  @media (min-width: 40rem) {
+    padding-inline: 2rem;
   }
 }
 
-.aurora-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform;
-  transform: translateZ(0);
-  animation: aurora-float ease-in-out infinite;
+/* Inline text links: always underlined, so they never rely on colour alone. */
+@utility text-link {
+  color: var(--color-court);
+  font-weight: 600;
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  transition: text-decoration-thickness 150ms;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
 }
 
-/* Animated 90px blur on huge elements is a repaint magnet on mobile GPUs.
-   Downgrade to static (or cheaper) orbs on small screens. */
-@media (max-width: 767px) {
-  .aurora-orb {
-    filter: blur(60px);
-    animation: none;
-    will-change: auto;
+@utility field {
+  display: block;
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-control);
+  background-color: var(--color-page);
+  padding: 0.75rem 1rem;
+  transition: border-color 150ms;
+  &:hover {
+    border-color: var(--color-ink);
+  }
+  &[aria-invalid="true"] {
+    border-color: var(--color-error);
+  }
+}
+
+/* Motion. Everything is plain CSS and starts from visible content: with reduced motion on,
+   or in a browser without scroll-driven animations, the page is simply still. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+}
+
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 100% 0 round 12px);
+  }
+  to {
+    clip-path: inset(0 0 0 0 round 12px);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Once, on page load */
+  .enter {
+    animation: rise 700ms var(--ease-out-soft) both;
+    animation-delay: var(--enter-delay, 0ms);
+  }
+
+  .uncover {
+    animation: uncover 1000ms var(--ease-out-soft) 150ms both;
+  }
+
+  /* As a block scrolls into view; done after its first 160px */
+  @supports (animation-timeline: view()) {
+    .rise {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0px entry 160px;
+    }
+  }
+
+  /* Hover: screenshots ease in slightly, arrows nudge the way they point */
+  .zoom img {
+    transition: transform 600ms var(--ease-out-soft);
+  }
+  .group:hover .zoom img {
+    transform: scale(1.025);
+  }
+  .arrow {
+    transition: transform 250ms var(--ease-out-soft);
+  }
+  :is(a, button):hover > .arrow,
+  .group:hover .arrow {
+    transform: translateX(4px);
+  }
+  :is(a, button):hover > .arrow-out {
+    transform: translate(2px, -2px);
   }
 }

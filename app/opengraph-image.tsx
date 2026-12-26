@@ -17,20 +17,21 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "0 96px",
-          background: "linear-gradient(135deg, #07070b 0%, #12122b 100%)",
-          color: "#f2f2f5",
+          background: "#ffffff",
+          borderBottom: "28px solid #0b6b45",
+          color: "#101613",
         }}
       >
-        <div style={{ display: "flex", fontSize: 28, color: "#818cf8", letterSpacing: 4 }}>
-          {profile.availability.toUpperCase()}
+        <div style={{ display: "flex", fontSize: 28, color: "#0b6b45" }}>
+          {profile.availability}
         </div>
         <div style={{ display: "flex", fontSize: 72, fontWeight: 700, marginTop: 24 }}>
           {profile.name}
         </div>
-        <div style={{ display: "flex", fontSize: 36, color: "#9a9aa8", marginTop: 16 }}>
+        <div style={{ display: "flex", fontSize: 36, color: "#4a5650", marginTop: 16 }}>
           {profile.role} — {profile.location}
         </div>
-        <div style={{ display: "flex", fontSize: 24, color: "#22d3ee", marginTop: 40 }}>
+        <div style={{ display: "flex", fontSize: 24, color: "#0b6b45", marginTop: 40 }}>
           {siteUrl.replace("https://", "")}
         </div>
       </div>
